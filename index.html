@@ -78,6 +78,26 @@ aside h3{font-size:13px;color:var(--mute);margin:0 0 8px;font-weight:600}
 .lock{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;display:grid;gap:8px}
 .lock input{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px;background:var(--bg);width:100%}
 .lock b{color:var(--red)}
+.stats{display:grid;gap:8px}
+.stats details{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.stats summary{list-style:none;cursor:pointer;padding:10px 12px;display:grid;gap:2px}
+.stats summary::-webkit-details-marker{display:none}
+.stats summary b{font-size:14px}
+.stats summary b::after{content:"펼치기";float:right;font-size:11px;font-weight:500;color:var(--mute)}
+.stats details[open] summary b::after{content:"접기"}
+.stats .big{font-size:22px;font-weight:800;line-height:1.2;color:var(--ink)}
+.stats .big small{font-size:12px;font-weight:500;color:var(--mute);margin-left:4px}
+.stats .pt{padding:8px 12px;border-top:1px solid var(--line)}
+.stats .ph{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:8px;width:100%;font-size:13px;font-weight:700}
+.stats .meter{height:6px;border-radius:3px;background:var(--card);margin:5px 0 6px;overflow:hidden}
+.stats .meter i{display:block;height:100%;background:var(--hiline)}
+.stats .ch{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px;width:100%;font-size:12px;padding:3px 0;color:var(--ink)}
+.stats .ch,.stats .ph{box-sizing:border-box;min-width:0}.stats .ch>*{min-width:0}
+.stats .ch span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats .ch em{font-style:normal;color:var(--mute);white-space:nowrap}
+.stats .ch.zero{color:var(--mute)}
+.stats .ch:hover span:first-child,.stats .ph:hover{text-decoration:underline}
+.stats .none{padding:10px 12px;font-size:12px;color:var(--mute)}
 .tip{font-size:12px;color:var(--mute);margin-top:18px;line-height:1.55}
 .tip i{display:inline-block;width:22px;height:11px;border-radius:3px;background:var(--hi);border:1px solid var(--hiline);vertical-align:-1px;margin-right:4px}
 @media(max-width:980px){.shell{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;max-height:none;padding:14px 0 4px}.shelf{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px}.bk{flex:none;width:236px;grid-template-columns:44px minmax(0,1fr)}.bk .cv{width:44px}.bk.add{width:120px}.ppl{display:flex;overflow-x:auto;margin-top:12px}.who{flex:none}.who span,.who em{display:none}.tip{display:none}}
@@ -86,6 +106,8 @@ aside h3{font-size:13px;color:var(--mute);margin:0 0 8px;font-weight:600}
 <aside>
   <h3>책장</h3>
   <nav class="shelf" id="shelf" aria-label="책 목록"></nav>
+  <h3 style="margin-top:22px">편집 분량 <span style="font-weight:400">(노란 구간)</span></h3>
+  <div class="stats" id="stats"></div>
   <div class="ppl" id="ppl"></div>
   <p class="tip"><i></i>노란 형광은 유튜브 편집에 넣을 구간입니다. Shift를 누른 채 형광을 누르면 앞서 누른 줄부터 한 번에 칠해집니다.</p>
   <div id="lock" class="lock" hidden></div>
@@ -351,7 +373,42 @@ function lineHTML(l){
 }
 const el=id=>document.getElementById('L-'+id);
 
+/* ---------- 편집 분량 (노란 구간 길이) ---------- */
+const toSec=t=>{if(!t)return null;const a=String(t).split(':').map(Number);if(a.some(isNaN))return null;return a.reduce((s,v)=>s*60+v,0)};
+const durSec=d=>{if(!d)return null;const m=String(d).match(/(?:(\d+)\s*시간)?\s*(\d+)\s*분\s*(?:(\d+)\s*초)?/);if(m)return (+m[1]||0)*3600+(+m[2])*60+(+m[3]||0);return toSec(d)};
+const fmt=s=>{s=Math.round(s);if(s<60)return `${s}초`;const m=Math.floor(s/60),r=s%60;return r?`${m}분 ${r}초`:`${m}분`};
+function partStats(p){
+  const seq=sequence(p).filter(l=>!isDel(l));const end=durSec(p.dur);
+  const secs=p.sections.map(s=>({n:s.n,title:s.title,sec:0,lines:0}));
+  let ySec=0,yLines=0,clips=0,prevY=false,total=0;
+  seq.forEach((l,i)=>{
+    const t=toSec(l.t);let d=null;
+    if(t!=null){for(let j=i+1;j<seq.length;j++){const u=toSec(seq[j].t);if(u!=null&&u>t){d=u-t;break}}if(d==null&&end)d=end-t}
+    if(d==null||d<=0)d=Math.max(2,String(txOf(l)).length/5);   // 시간이 없으면 글자 수로 어림 (초당 5자)
+    d=Math.min(d,90);total+=d;
+    const y=isY(l);
+    if(y){ySec+=d;yLines++;const s=secs.find(x=>x.n===l.sec);if(s){s.sec+=d;s.lines++}if(!prevY)clips++}
+    prevY=y;
+  });
+  return {ySec,yLines,clips,total:end||total,secs};
+}
+function drawStats(){
+  const box=$('stats');if(!box)return;
+  const open=new Set([...box.querySelectorAll('details[open]')].map(d=>d.dataset.b));
+  if(!box.dataset.init){open.add(cur.book);box.dataset.init=1}
+  const html=BOOKS.filter(b=>b.parts.length).map(b=>{
+    const ps=b.parts.map(p=>({p,st:partStats(p)}));
+    const ys=ps.reduce((a,x)=>a+x.st.ySec,0),yl=ps.reduce((a,x)=>a+x.st.yLines,0),cl=ps.reduce((a,x)=>a+x.st.clips,0),tot=ps.reduce((a,x)=>a+x.st.total,0);
+    return `<details data-b="${esc(b.id)}" ${open.has(b.id)?'open':''}><summary><b>제${esc(b.no)}회 · ${esc(b.title)}</b><span class="big">약 ${fmt(ys)}<small>/ 전체 ${fmt(tot)}</small></span><span style="font-size:12px;color:var(--mute)">${yl}줄 · 클립 ${cl}개</span></summary>`+
+      ps.map(({p,st})=>`<div class="pt"><button class="ph" data-go="${esc(b.id)}|${esc(p.key)}"><span>${esc(p.n)}부</span><span>약 ${fmt(st.ySec)} · ${st.yLines}줄 · 클립 ${st.clips}</span></button><div class="meter"><i style="width:${st.total?Math.min(100,st.ySec/st.total*100).toFixed(1):0}%"></i></div>`+
+        st.secs.map(s=>`<button class="ch${s.lines?'':' zero'}" data-go="${esc(b.id)}|${esc(p.key)}|${s.n}"><span>${s.n}. ${esc(s.title)}</span><em>${s.lines?`${fmt(s.sec)} · ${s.lines}줄`:'—'}</em></button>`).join('')+`</div>`).join('')+`</details>`;
+  }).join('');
+  box.innerHTML=html||'<p class="none">대본이 올라오면 여기에 노란 구간 분량이 표시됩니다.</p>';
+}
+$('stats').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const [bk,pk,sn]=b.dataset.go.split('|');
+  if(cur.book!==bk||cur.part!==pk)go(bk,pk);if(sn)document.getElementById(pk+'~'+sn)?.scrollIntoView({behavior:'smooth'});else $('bar').scrollIntoView({behavior:'smooth'})};
 function drawHead(){
+  drawStats();
   const b=book();if(!b)return;
   $('bkTitle').textContent=b.title;
   $('bkMeta').textContent=[`제${b.no}회`,b.author,b.pub,b.when].filter(Boolean).join(' · ');
