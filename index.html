@@ -318,9 +318,8 @@ function drawShelf(){
 }
 $('shelf').onclick=e=>{if(e.target.closest('#addBook'))return openBook();const b=e.target.closest('.bk');if(b)go(b.dataset.b)};
 function drawPeople(){
-  const cnt={};SEQ.forEach(l=>{const s=spOf(l);cnt[s]=(cnt[s]||0)+1});
   $('ppl').className='ppl'+(only.size?' on':'');
-  $('ppl').innerHTML=MEM.map(m=>`<button class="who" style="${sty(m.k)}" data-k="${esc(m.k)}" aria-pressed="${only.has(m.k)}">${avatar(m.k,'')}<b>${esc(m.k)}</b><span>${esc(m.name||'')}</span><em>${cnt[m.k]||0}줄</em></button>`).join('');
+  $('ppl').innerHTML=MEM.map(m=>`<button class="who" style="${sty(m.k)}" data-k="${esc(m.k)}" aria-pressed="${only.has(m.k)}">${avatar(m.k,'')}<b>${esc(m.k)}</b><span>${esc(m.name||'')}</span></button>`).join('');
 }
 $('ppl').onclick=e=>{const b=e.target.closest('.who');if(!b)return;const k=b.dataset.k;only.has(k)?only.delete(k):only.add(k);drawPeople();filter()};
 
