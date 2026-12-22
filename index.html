@@ -97,6 +97,12 @@ aside h3{font-size:13px;color:var(--mute);margin:0 0 8px;font-weight:600}
 .stats .ch em{font-style:normal;color:var(--mute);white-space:nowrap}
 .stats .ch.zero{color:var(--mute)}
 .stats .ch:hover span:first-child,.stats .ph:hover{text-decoration:underline}
+.stats .sk{display:grid;grid-template-columns:20px 34px minmax(0,1fr) max-content;gap:6px;align-items:center;font-size:12px;padding:3px 0}
+.stats .sk img,.stats .sk>span:first-child{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1.5px var(--c)}
+.stats .sk b{font-size:11px;padding:0 4px;border-radius:4px;background:var(--c);color:var(--pc,#fff);text-align:center}
+.stats .sb{height:8px;border-radius:4px;background:var(--card);overflow:hidden}
+.stats .sb i{display:block;height:100%;background:var(--c)}
+.stats .sk em{font-style:normal;color:var(--mute);white-space:nowrap}
 .stats .none{padding:10px 12px;font-size:12px;color:var(--mute)}
 .tip{font-size:12px;color:var(--mute);margin-top:18px;line-height:1.55}
 .tip i{display:inline-block;width:22px;height:11px;border-radius:3px;background:var(--hi);border:1px solid var(--hiline);vertical-align:-1px;margin-right:4px}
@@ -379,18 +385,22 @@ const durSec=d=>{if(!d)return null;const m=String(d).match(/(?:(\d+)\s*시간)?\
 const fmt=s=>{s=Math.round(s);if(s<60)return `${s}초`;const m=Math.floor(s/60),r=s%60;return r?`${m}분 ${r}초`:`${m}분`};
 function partStats(p){
   const seq=sequence(p).filter(l=>!isDel(l));const end=durSec(p.dur);
-  const secs=p.sections.map(s=>({n:s.n,title:s.title,sec:0,lines:0}));
-  let ySec=0,yLines=0,clips=0,prevY=false,total=0;
+  let ySec=0,yLines=0,clips=0,prevY=false,total=0;const spk={};
   seq.forEach((l,i)=>{
     const t=toSec(l.t);let d=null;
     if(t!=null){for(let j=i+1;j<seq.length;j++){const u=toSec(seq[j].t);if(u!=null&&u>t){d=u-t;break}}if(d==null&&end)d=end-t}
     if(d==null||d<=0)d=Math.max(2,String(txOf(l)).length/5);   // 시간이 없으면 글자 수로 어림 (초당 5자)
     d=Math.min(d,90);total+=d;
     const y=isY(l);
-    if(y){ySec+=d;yLines++;const s=secs.find(x=>x.n===l.sec);if(s){s.sec+=d;s.lines++}if(!prevY)clips++}
+    if(y){ySec+=d;yLines++;const sp=spOf(l);spk[sp]=(spk[sp]||0)+d;if(!prevY)clips++}
     prevY=y;
   });
-  return {ySec,yLines,clips,total:end||total,secs};
+  return {ySec,yLines,clips,total:end||total,spk};
+}
+function spkRows(spk,sum){
+  const keys=[...MEM.map(m=>m.k),...Object.keys(spk).filter(k=>!mem(k))].filter(k=>spk[k]>0||mem(k));
+  return keys.sort((a,b)=>(spk[b]||0)-(spk[a]||0)).map(k=>{const v=spk[k]||0,pc=sum?v/sum*100:0;
+    return `<div class="sk" style="${sty(k)}">${avatar(k,'')}<b>${esc(k)}</b><span class="sb"><i style="width:${pc.toFixed(1)}%"></i></span><em>${v?`${fmt(v)} · ${Math.round(pc)}%`:'—'}</em></div>`}).join('');
 }
 function drawStats(){
   const box=$('stats');if(!box)return;
@@ -399,9 +409,10 @@ function drawStats(){
   const html=BOOKS.filter(b=>b.parts.length).map(b=>{
     const ps=b.parts.map(p=>({p,st:partStats(p)}));
     const ys=ps.reduce((a,x)=>a+x.st.ySec,0),yl=ps.reduce((a,x)=>a+x.st.yLines,0),cl=ps.reduce((a,x)=>a+x.st.clips,0),tot=ps.reduce((a,x)=>a+x.st.total,0);
-    return `<details data-b="${esc(b.id)}" ${open.has(b.id)?'open':''}><summary><b>제${esc(b.no)}회 · ${esc(b.title)}</b><span class="big">약 ${fmt(ys)}<small>/ 전체 ${fmt(tot)}</small></span><span style="font-size:12px;color:var(--mute)">${yl}줄 · 클립 ${cl}개</span></summary>`+
+    const all={};ps.forEach(x=>{for(const [k,v] of Object.entries(x.st.spk))all[k]=(all[k]||0)+v});
+    return `<details data-b="${esc(b.id)}" ${open.has(b.id)?'open':''}><summary><b>제${esc(b.no)}회 · ${esc(b.title)}</b><span class="big">약 ${fmt(ys)}<small>/ 전체 ${fmt(tot)}</small></span><span style="font-size:12px;color:var(--mute)">${yl}줄 · 클립 ${cl}개</span></summary><div class="pt"><div class="ph" style="cursor:default"><span>전체</span><span>사람별 노란 구간</span></div>${spkRows(all,ys)}</div>`+
       ps.map(({p,st})=>`<div class="pt"><button class="ph" data-go="${esc(b.id)}|${esc(p.key)}"><span>${esc(p.n)}부</span><span>약 ${fmt(st.ySec)} · ${st.yLines}줄 · 클립 ${st.clips}</span></button><div class="meter"><i style="width:${st.total?Math.min(100,st.ySec/st.total*100).toFixed(1):0}%"></i></div>`+
-        st.secs.map(s=>`<button class="ch${s.lines?'':' zero'}" data-go="${esc(b.id)}|${esc(p.key)}|${s.n}"><span>${s.n}. ${esc(s.title)}</span><em>${s.lines?`${fmt(s.sec)} · ${s.lines}줄`:'—'}</em></button>`).join('')+`</div>`).join('')+`</details>`;
+        spkRows(st.spk,st.ySec)+`</div>`).join('')+`</details>`;
   }).join('');
   box.innerHTML=html||'<p class="none">대본이 올라오면 여기에 노란 구간 분량이 표시됩니다.</p>';
 }
