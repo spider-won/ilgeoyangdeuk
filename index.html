@@ -28,29 +28,30 @@ button{cursor:pointer}
 <body>
 
 <style>
-header{background:var(--paper);color:var(--paperink);border-bottom:6px solid var(--red);position:relative;overflow:hidden}
-header::after{content:"";position:absolute;right:clamp(40px,10vw,160px);top:0;bottom:-6px;width:14px;background:var(--gold);border-radius:0 0 7px 7px;opacity:.9}
-.hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(22px,4vw,44px) 16px clamp(22px,3vw,36px)}
-.hd .logo{width:clamp(110px,16vw,190px);height:auto;display:block}
-.ttl img{display:block;width:clamp(200px,34vw,430px);height:auto}
+header{background:var(--paper);color:var(--paperink);border-bottom:5px solid var(--red);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:clamp(14px,2.4vw,30px);top:0;bottom:-5px;width:11px;background:var(--gold);border-radius:0 0 6px 6px;opacity:.9}
+.hd{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(14px,2.2vw,28px);align-items:center;padding:14px 16px 14px clamp(44px,5vw,64px)}
+.hd .logo{width:clamp(60px,6.5vw,86px);height:auto;display:block}
+.ttl h1{margin:0;line-height:0}
+.ttl h1 img{display:block;height:clamp(38px,4.6vw,58px);width:auto}
 :root[data-theme=dark] .ttl img{filter:invert(1)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ttl img{filter:invert(1)}}
-.gloss{margin:14px 0 0;font-size:15px;line-height:1.65;max-width:620px}
-.gloss b{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:17px}
+.gloss{margin:6px 0 0;font-size:13px;line-height:1.5}
+.gloss b{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:14px}
 .gloss .hj{font-family:"Nanum Myeongjo",serif;letter-spacing:.06em;color:var(--red);font-weight:700}
-.quote{margin:16px 0 0;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:clamp(19px,2.6vw,26px);line-height:1.35;letter-spacing:-.01em}
-.quote::before{content:"";display:inline-block;width:26px;height:3px;background:var(--red);vertical-align:middle;margin-right:12px}
-@media(max-width:700px){header::after{display:none}}
-@media(max-width:560px){.hd{grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:start}.hd .logo{width:76px;margin-top:6px}.gloss{font-size:14px}.gloss br{display:none}}
+.gloss .more{color:var(--mute)}
+.quote{margin:0;justify-self:end;text-align:right;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:clamp(16px,1.9vw,22px);line-height:1.35;letter-spacing:-.01em}
+.quote::before{content:"";display:inline-block;width:22px;height:3px;background:var(--red);vertical-align:middle;margin-right:10px}
+@media(max-width:760px){header::after{display:none}.hd{grid-template-columns:auto minmax(0,1fr);gap:6px 12px;padding:12px 16px}.hd .logo{width:52px}.ttl h1 img{height:34px}.gloss{font-size:12px;margin-top:4px}.gloss .more{display:none}.quote{grid-column:1/-1;justify-self:start;text-align:left;font-size:15px}}
 </style>
 <header>
   <div class="wrap hd">
     <img class="logo" src="img/logo.png" alt="안경을 얹은 펼친 책과 노란 책갈피 로고">
     <div class="ttl">
-      <h1 style="margin:0"><img src="img/title-ink.png" alt="읽어양득"></h1>
-      <p class="gloss"><b>읽어양득</b> <span class="hj">讀 · 兩 · 得</span> — 한 권을 <b>읽어</b> <b>둘</b> 이상을 <b>얻는다</b>.<br>일거양득(一擧兩得)을 빌려 지은 이름. 함께 읽고 나눈 이야기를 여기 대본으로 남깁니다.</p>
-      <p class="quote">하얀 것은 종이요, 검은 것은 글자이니</p>
+      <h1><img src="img/title-ink.png" alt="읽어양득"></h1>
+      <p class="gloss"><b>읽어양득</b> <span class="hj">讀·兩·得</span> — 한 권을 읽어 둘 이상을 얻는다<span class="more"> · 일거양득(一擧兩得)에서 빌린 이름</span></p>
     </div>
+    <p class="quote">하얀 것은 종이요, 검은 것은 글자이니</p>
   </div>
 </header>
 
@@ -177,7 +178,9 @@ section h2 button{flex:none;font-size:12px;font-weight:500;border:1px dashed var
 .ln .s{margin-top:4px;background:var(--c);color:var(--pc,#fff);font-weight:700;font-size:13px;line-height:1.6;padding:0 7px;border-radius:6px;white-space:nowrap}
 .ln .x{white-space:pre-wrap;overflow-wrap:anywhere;padding-top:3px}
 .clip{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--hiink)}
-.clip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--hiline);margin-right:6px;vertical-align:1px}
+.clip b{display:inline-block;background:var(--hiline);color:#2a2100;border-radius:5px;padding:0 7px;margin-right:6px;font-weight:800}
+.ln.y.cs{margin-top:14px;border-top-left-radius:10px;border-top-right-radius:10px;border-top:2px solid var(--hiline)}
+.ln.y.ce{border-bottom-left-radius:10px;border-bottom-right-radius:10px;border-bottom:2px solid var(--hiline);margin-bottom:14px}
 .ln .act{position:absolute;top:6px;right:8px;display:flex;gap:4px;opacity:0;transition:opacity .15s}
 .ln:hover .act,.ln:focus-within .act{opacity:1}
 .act button{border:1px solid var(--line);background:var(--bg);border-radius:8px;font-size:12px;padding:3px 8px;min-height:30px}
@@ -212,6 +215,22 @@ section h2 button{flex:none;font-size:12px;font-weight:500;border:1px dashed var
 .mhint{display:none;font-size:13px;color:var(--hiink);background:var(--hi);border-radius:8px;padding:6px 10px;margin:6px 0}
 @media(max-width:600px){.mhint{display:block}}
 mark{background:#ffd54a;color:#1b1d22;border-radius:3px}
+.rate{margin:16px 0 4px;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--card)}
+.rate .avg{display:grid;justify-items:center;gap:2px;padding:0 10px 0 4px;border-right:1px solid var(--line)}
+.rate .avg b{font-size:34px;line-height:1;font-weight:800}
+.rate .avg span{font-size:12px;color:var(--mute)}
+.rate .avg i{font-style:normal;font-size:15px;letter-spacing:1px}
+.stbar{position:relative;display:inline-block;color:var(--line);white-space:nowrap}
+.stbar>span{position:absolute;left:0;top:0;overflow:hidden;color:var(--gold)}
+.rate .rs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.rate .r1{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 8px;align-items:center;background:var(--bg);border-radius:10px;padding:8px 10px}
+.rate .r1 img,.rate .r1>span:first-child{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px var(--c);grid-row:span 2}
+.rate .r1 b{font-size:13px}.rate .r1 b u{text-decoration:none;font-size:11px;padding:0 5px;border-radius:4px;background:var(--c);color:var(--pc,#fff);margin-right:6px}
+.rate .r1 q{font-size:12px;color:var(--mute);quotes:"“" "”";line-height:1.4}
+.rate .foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.rate .foot button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 12px;min-height:36px;font-size:13px}
+@media(max-width:560px){.rate{grid-template-columns:minmax(0,1fr)}.rate .avg{border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px;grid-template-columns:auto auto auto;align-items:baseline;justify-content:start;gap:8px}}
+.bk .rt{font-style:normal;font-size:12px;font-weight:800;color:#b07a00;margin-left:6px}
 .empty{padding:48px 20px;color:var(--mute);text-align:center;border:1px dashed var(--line);border-radius:16px;margin-top:24px}
 .empty h3{color:var(--ink);font-size:20px;margin:0 0 6px}
 .empty a{color:#2463d6}
@@ -226,11 +245,17 @@ dialog input[type=text],dialog input[type=number],dialog textarea.in{width:100%;
 dialog .out{width:100%;height:34vh;font:13px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card)}
 dialog .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px;align-items:center}
 dialog .foot .msg{margin-right:auto;font-size:13px;color:var(--mute)}
+.rrow{display:grid;grid-template-columns:34px 52px 84px minmax(0,1fr);gap:8px;align-items:center}
+.rrow img,.rrow>span:first-child{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px var(--c)}
+.rrow b{font-size:12px;padding:1px 6px;border-radius:5px;background:var(--c);color:var(--pc,#fff);text-align:center}
+.rrow input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px;background:var(--bg)}
+@media(max-width:560px){.rrow{grid-template-columns:34px 52px 80px;}.rrow input[type=text]{grid-column:1/-1}}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .grid2 label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
 @media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
+  <section class="rate" id="rate" aria-label="평점과 한 줄 평"></section>
   <p class="status" id="status">대본을 불러오는 중…</p>
   <p class="meta" id="meta"></p>
   <p class="mhint">대사를 누르면 형광 · 수정 · 줄 추가 · 메모 · 짤 버튼이 나옵니다.</p>
@@ -248,6 +273,13 @@ dialog .foot .msg{margin-right:auto;font-size:13px;color:var(--mute)}
   <fieldset><legend>형식</legend><label><input type="radio" name="xf" value="md" checked> 마크다운 (.md)</label><label><input type="radio" name="xf" value="txt"> 텍스트 (.txt)</label></fieldset>
   <textarea class="out" id="xOut" readonly aria-label="추출 미리보기"></textarea>
   <div class="foot"><span class="msg" id="xMsg"></span><button class="btn" id="xClose">닫기</button><button class="btn" id="xCopy">복사하기</button><button class="btn pri" id="xSave" hidden>파일로 받기</button></div>
+</dialog>
+
+<dialog id="dRate">
+  <h3 id="rtTitle">평점과 한 줄 평</h3>
+  <p class="meta" style="margin:-6px 0 12px">0~5점 (0.05점 단위), 한 줄 평은 짧게. 비워 두면 그 사람 평점은 빠집니다.</p>
+  <div id="rtRows" style="display:grid;gap:10px"></div>
+  <div class="foot"><span class="msg" id="rtMsg"></span><button class="btn" id="rtClose">닫기</button><button class="btn pri" id="rtSave">저장</button></div>
 </dialog>
 
 <dialog id="dBook">
@@ -290,7 +322,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
-const COLS=['edits','notes','picks','memes','inserts','books','parts','chunks','config'];
+const COLS=['edits','notes','picks','memes','inserts','books','parts','chunks','config','ratings'];
 const S=Object.fromEntries(COLS.map(c=>[c,{}]));
 let MEM=[],BOOKS=[],cur={book:null,part:null};
 let only=new Set(),fY=false,fEdit=false,fNote=false,q='',lastPick=null,pending=false;
@@ -342,7 +374,7 @@ function sequence(p){
 /* ---------- 왼쪽: 책장·사람 ---------- */
 const coverSrc=b=>b.cover?esc(fileUrl(b.cover)):'';
 function drawShelf(){
-  $('shelf').innerHTML=BOOKS.map(b=>`<button class="bk" data-b="${esc(b.id)}" aria-current="${b.id===cur.book}">${coverSrc(b)?`<img class="cv" src="${coverSrc(b)}" alt="『${esc(b.title)}』 표지">`:`<span class="no">제${esc(b.no)}회</span>`}<div>${coverSrc(b)?`<i>제${esc(b.no)}회</i>`:''}<b>${esc(b.title)}</b><span>${esc(b.author||'')}</span><span>${esc(b.when||'')}${b.parts.length?` · ${b.parts.length}부`:' · 대본 없음'}</span></div></button>`).join('')+`<button class="bk add" id="addBook">+ 책 추가</button>`;
+  $('shelf').innerHTML=BOOKS.map(b=>`<button class="bk" data-b="${esc(b.id)}" aria-current="${b.id===cur.book}">${coverSrc(b)?`<img class="cv" src="${coverSrc(b)}" alt="『${esc(b.title)}』 표지">`:`<span class="no">제${esc(b.no)}회</span>`}<div>${coverSrc(b)?`<i>제${esc(b.no)}회</i>`:''}${(r=>r.avg!=null?`<em class="rt">★ ${r.avg.toFixed(2).replace(/0$/,'')}</em>`:'')(bookRating(b))}<b>${esc(b.title)}</b><span>${esc(b.author||'')}</span><span>${esc(b.when||'')}${b.parts.length?` · ${b.parts.length}부`:' · 대본 없음'}</span></div></button>`).join('')+`<button class="bk add" id="addBook">+ 책 추가</button>`;
 }
 $('shelf').onclick=e=>{if(e.target.closest('#addBook'))return openBook();const b=e.target.closest('.bk');if(b)go(b.dataset.b)};
 function drawPeople(){
@@ -360,7 +392,7 @@ const spOpts=sel=>[...MEM.map(m=>m.k),'기타'].map(k=>`<option ${k===sel?'selec
 function lineHTML(l){
   const sp=spOf(l),x=txOf(l),y=isY(l),e=!l.ins&&S.edits[l.id],pk=S.picks[l.id],del=isDel(l);
   let h='';
-  if(l.c&&y)h+=`<span class="clip">추천 클립 · ${esc(l.c)}</span>`;
+  if(y&&!del)h+=clipTag(l.id);
   h+=`<div class="head"><span class="t">${esc(l.t||'')}</span><span class="sp">${avatar(sp)}<span class="s" style="${sty(sp)}">${esc(sp)}</span></span></div>`;
   h+=`<span class="x">${hl(x)}</span>`;
   const tags=[];
@@ -375,22 +407,81 @@ function lineHTML(l){
   if(ex.length)h+=`<div class="notes">${ex.map(n=>n.kind==='n'
     ?`<div class="note"><div class="h">${avatar(n.by,'')}<span>${esc(n.by)} · 메모 · ${when(n.at)}</span><button data-a="del" data-k="notes" data-n="${esc(n.k)}">삭제</button></div><p>${esc(n.text)}</p></div>`
     :`<div class="note meme"><div class="h">${avatar(n.by,'')}<span>${esc(n.by)} · <u>짤</u> · ${when(n.at)}</span><button data-a="del" data-k="memes" data-n="${esc(n.k)}">삭제</button></div>${n.text?`<p>${esc(n.text)}</p>`:''}${n.img?`<a href="${esc(fileUrl(n.img))}" target="_blank" rel="noopener"><img class="pic" src="${esc(fileUrl(n.img))}" alt="${esc(n.text||'짤 이미지')}" loading="lazy"></a>`:''}${safeUrl(n.url)?`<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.url)}</a>`:''}</div>`).join('')}</div>`;
-  return `<div class="ln${y?' y':''}${l.ins?' ins':''}${del?' del':''}" id="L-${esc(l.id)}" data-id="${esc(l.id)}">${h}</div>`;
+  const cs=y&&!del&&CLIP[l.id],ce=y&&!del&&CEND.has(l.id);
+  return `<div class="ln${y?' y':''}${cs?' cs':''}${ce?' ce':''}${l.ins?' ins':''}${del?' del':''}" id="L-${esc(l.id)}" data-id="${esc(l.id)}">${h}</div>`;
 }
 const el=id=>document.getElementById('L-'+id);
+
+/* ---------- 평점과 한 줄 평 ---------- */
+function bookRating(b){
+  const list=Object.values(S.ratings).filter(r=>r.book===b.id&&r.score!==''&&r.score!=null&&!isNaN(+r.score));
+  const order=k=>{const i=MEM.findIndex(m=>m.k===k);return i<0?99:i};
+  list.sort((a,c)=>order(a.k)-order(c.k));
+  return {avg:list.length?list.reduce((a,r)=>a+ +r.score,0)/list.length:null,list};
+}
+const stars=v=>`<span class="stbar"><span style="width:${Math.max(0,Math.min(100,v/5*100)).toFixed(1)}%">★★★★★</span>☆☆☆☆☆</span>`;
+function drawRate(){
+  const box=$('rate');const b=book();if(!b){box.hidden=true;return}box.hidden=false;
+  const {avg,list}=bookRating(b);
+  box.innerHTML=(avg==null
+    ?`<div class="avg"><b>—</b><span>평점 없음</span></div><div class="rs"><p class="meta" style="margin:0">아직 평점이 없어요. 모임에서 매긴 점수와 한 줄 평을 남겨 주세요.</p></div>`
+    :`<div class="avg"><b>${avg.toFixed(2).replace(/0$/,'')}</b><i aria-hidden="true">${stars(avg)}</i><span>${list.length}명 평균</span></div><div class="rs">${list.map(r=>`<div class="r1" style="${sty(r.k)}">${avatar(r.k,'')}<b><u>${esc(r.k)}</u>${esc(String(+r.score))}점</b>${r.line?`<q>${esc(r.line)}</q>`:'<q style="quotes:none">—</q>'}</div>`).join('')}</div>`)
+    +`<div class="foot"><span>『${esc(b.title)}』 읽어양득 평점</span><button id="rateEdit">${avg==null?'평점 남기기':'평점 고치기'}</button></div>`;
+}
+$('rate').onclick=e=>{if(e.target.id==='rateEdit')openRate()};
+function openRate(){
+  const b=book();$('rtTitle').textContent=`『${b.title}』 평점과 한 줄 평`;$('rtMsg').textContent='';
+  $('rtRows').innerHTML=MEM.map(m=>{const r=S.ratings[`${b.id}-${m.k}`]||{};
+    return `<div class="rrow" style="${sty(m.k)}" data-k="${esc(m.k)}">${avatar(m.k,'')}<b>${esc(m.k)}</b><input type="number" min="0" max="5" step="0.05" inputmode="decimal" value="${esc(r.score??'')}" aria-label="${esc(m.k)} 점수" placeholder="점수"><input type="text" maxlength="80" value="${esc(r.line||'')}" aria-label="${esc(m.k)} 한 줄 평" placeholder="한 줄 평"></div>`}).join('');
+  $('dRate').showModal();
+}
+$('rtClose').onclick=()=>$('dRate').close();
+$('rtSave').onclick=async()=>{
+  const b=book();if(needPass&&!pass){$('rtMsg').textContent='모임 암호를 먼저 넣어 주세요.';return}
+  for(const row of $('rtRows').querySelectorAll('.rrow')){
+    const k=row.dataset.k,[sc,ln]=row.querySelectorAll('input');const id=`${b.id}-${k}`;
+    const v=sc.value.trim();if(v&&(isNaN(+v)||+v<0||+v>5)){$('rtMsg').textContent=`${k} 점수는 0~5 사이로 적어 주세요.`;return}
+    const old=S.ratings[id];const nx=v===''&&!ln.value.trim()?null:{book:b.id,k,score:v===''?null:+v,line:ln.value.trim(),by:me(),at:Date.now()};
+    if(JSON.stringify(old?{s:old.score,l:old.line}:null)===JSON.stringify(nx?{s:nx.score,l:nx.line}:null))continue;
+    if(!await put('ratings',id,nx))return;
+  }
+  $('dRate').close();drawRate();drawShelf();
+};
 
 /* ---------- 편집 분량 (노란 구간 길이) ---------- */
 const toSec=t=>{if(!t)return null;const a=String(t).split(':').map(Number);if(a.some(isNaN))return null;return a.reduce((s,v)=>s*60+v,0)};
 const durSec=d=>{if(!d)return null;const m=String(d).match(/(?:(\d+)\s*시간)?\s*(\d+)\s*분\s*(?:(\d+)\s*초)?/);if(m)return (+m[1]||0)*3600+(+m[2])*60+(+m[3]||0);return toSec(d)};
 const fmt=s=>{s=Math.round(s);if(s<60)return `${s}초`;const m=Math.floor(s/60),r=s%60;return r?`${m}분 ${r}초`:`${m}분`};
-function partStats(p){
-  const seq=sequence(p).filter(l=>!isDel(l));const end=durSec(p.dur);
-  let ySec=0,yLines=0,clips=0,prevY=false,total=0;const spk={};
+function lineDurs(p,seq){
+  const end=durSec(p.dur);const D={};
   seq.forEach((l,i)=>{
     const t=toSec(l.t);let d=null;
     if(t!=null){for(let j=i+1;j<seq.length;j++){const u=toSec(seq[j].t);if(u!=null&&u>t){d=u-t;break}}if(d==null&&end)d=end-t}
     if(d==null||d<=0)d=Math.max(2,String(txOf(l)).length/5);   // 시간이 없으면 글자 수로 어림 (초당 5자)
-    d=Math.min(d,90);total+=d;
+    D[l.id]=Math.min(d,90);
+  });
+  return D;
+}
+/* 지금 보는 부의 클립(노란 덩어리) 경계 */
+let CLIP={},CEND=new Set();
+function computeClips(){
+  CLIP={};CEND=new Set();const p=part();if(!p)return;
+  const seq=SEQ.filter(l=>!isDel(l));const D=lineDurs(p,seq);let run=null,n=0;
+  seq.forEach(l=>{if(isY(l)){if(!run){run={id:l.id,n:++n,dur:0,title:''};CLIP[l.id]=run}run.dur+=D[l.id];if(!run.title&&l.c)run.title=l.c;run.last=l.id}else{if(run)CEND.add(run.last);run=null}});
+  if(run)CEND.add(run.last);
+}
+const clipTag=id=>{const c=CLIP[id];return c?`<span class="clip"><b>클립 ${c.n}</b>${fmt(c.dur)}${c.title?` · ${esc(c.title)}`:''}</span>`:''};
+function refreshClips(){
+  computeClips();
+  SEQ.forEach(l=>{const e=el(l.id);if(!e)return;e.querySelector(':scope>.clip')?.remove();
+    const y=isY(l)&&!isDel(l);e.classList.toggle('cs',y&&!!CLIP[l.id]);e.classList.toggle('ce',y&&CEND.has(l.id));
+    if(y&&CLIP[l.id])e.insertAdjacentHTML('afterbegin',clipTag(l.id))});
+}
+function partStats(p){
+  const seq=sequence(p).filter(l=>!isDel(l));const end=durSec(p.dur);const D=lineDurs(p,seq);
+  let ySec=0,yLines=0,clips=0,prevY=false,total=0;const spk={};
+  seq.forEach(l=>{
+    const d=D[l.id];total+=d;
     const y=isY(l);
     if(y){ySec+=d;yLines++;const sp=spOf(l);spk[sp]=(spk[sp]||0)+d;if(!prevY)clips++}
     prevY=y;
@@ -405,7 +496,7 @@ function spkRows(spk,sum){
 function drawStats(){
   const box=$('stats');if(!box)return;
   const open=new Set([...box.querySelectorAll('details[open]')].map(d=>d.dataset.b));
-  if(!box.dataset.init){open.add(cur.book);box.dataset.init=1}
+  if(!box.dataset.init){if(innerWidth>980)open.add(cur.book);box.dataset.init=1}   // 휴대폰에서는 처음엔 접어 둠
   const html=BOOKS.filter(b=>b.parts.length).map(b=>{
     const ps=b.parts.map(p=>({p,st:partStats(p)}));
     const ys=ps.reduce((a,x)=>a+x.st.ySec,0),yl=ps.reduce((a,x)=>a+x.st.yLines,0),cl=ps.reduce((a,x)=>a+x.st.clips,0),tot=ps.reduce((a,x)=>a+x.st.total,0);
@@ -432,7 +523,7 @@ function draw(){
   pending=false;
   const b=book();
   if(!b){$('bkTitle').textContent='책장이 비어 있어요';$('list').innerHTML='';drawShelf();return}
-  drawShelf();drawHead();
+  drawShelf();drawHead();drawRate();
   const p=part();
   if(!p){
     SEQ=[];LINE={};drawPeople();$('secs').innerHTML='';$('meta').textContent='';
@@ -440,7 +531,7 @@ function draw(){
     $('list').innerHTML=`<div class="empty"><h3>아직 올라온 대본이 없어요</h3><p>녹화 대본(.md)을 올리거나, 빈 대본으로 시작해 한 줄씩 적을 수 있습니다.</p>${links?`<p>자료: ${links}</p>`:''}<p><button class="btn pri" data-up="1">대본 올리기</button></p></div>`;
     return;
   }
-  SEQ=sequence(p);LINE={};SEQ.forEach(l=>LINE[l.id]=l);
+  SEQ=sequence(p);LINE={};SEQ.forEach(l=>LINE[l.id]=l);computeClips();
   $('meta').textContent=[p.dur,`토픽 ${p.sections.length}개`,`${SEQ.length}줄`,p.video&&`원본 ${p.video}`].filter(Boolean).join(' · ');
   $('secs').innerHTML=p.sections.map(s=>`<a href="#${esc(p.key)}~${s.n}">${s.n}. ${esc(s.title.length>22?s.title.slice(0,22)+'…':s.title)}</a>`).join('');
   $('list').innerHTML=p.sections.map(s=>`<section id="${esc(p.key)}~${s.n}" data-sec="${s.n}"><h2><span><small>${s.n}${s.from?` · ${esc(s.from)} ~ ${esc(s.to)}`:''}</small>${esc(s.title)}</span><button data-a="addtop" data-anchor="${esc('sec:'+p.key+':'+s.n)}">+ 맨 앞에 줄</button></h2>${SEQ.filter(l=>l.sec===s.n).map(lineHTML).join('')}</section>`).join('');
@@ -521,7 +612,7 @@ $('list').onclick=async e=>{
   if(a==='pick'){
     const v=!isY(l);let targets=[l];
     if(e.shiftKey&&lastPick){const i=SEQ.findIndex(x=>x.id===lastPick),j=SEQ.findIndex(x=>x.id===id);if(i>=0&&j>=0)targets=SEQ.slice(Math.min(i,j),Math.max(i,j)+1)}
-    lastPick=id;for(const t of targets){if(!await setPick(t,v))break;redrawLine(t.id)}drawHead();return}
+    lastPick=id;for(const t of targets){if(!await setPick(t,v))break;redrawLine(t.id)}refreshClips();drawHead();return}
   if(a==='edit'){openEdit(ln,l);return}
   if(a==='add'){openAdd(ln,id,l.t);return}
   if(a==='note'||a==='meme'){openBox(ln,a);return}
@@ -718,10 +809,11 @@ function flush(){
   const items=[...touched];touched.clear();let structural=false;const lines=new Set();
   for(const k of items){const [col,id]=k.split('|');
     if(['books','parts','chunks','inserts','config'].includes(col))structural=true;
+    else if(col==='ratings'){drawShelf();drawRate();continue}
     else if(col==='edits'||col==='picks')lines.add(id);
     else{const v=S[col][id];if(v)lines.add(v.line);else structural=true}}
   if(structural){buildBooks();drawShelf();refresh();return}
-  lines.forEach(id=>{if(lineOf(id)&&!el(id)?.querySelector('.ed'))redrawLine(id)});drawHead();drawPeople();
+  lines.forEach(id=>{if(lineOf(id)&&!el(id)?.querySelector('.ed'))redrawLine(id)});refreshClips();drawHead();drawPeople();
 }
 
 (async()=>{
